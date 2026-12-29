@@ -47,7 +47,7 @@ def jobs():
         add("noise", f"flip {f:.0%}", flip=f, rounds=10000)
     for style in ("table", "parts"):
         for play in (0, 1000):
-            for k in (10, 20, 50):
+            for k in (0, 10, 20, 50)[not play:]:  # 0 lessons = control for teaching
                 add("generations", f"{style}, {k} lessons, {'then play' if play else 'copy only'}",
                     style=style, lessons=k, play=play)
     return j

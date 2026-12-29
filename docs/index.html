@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>emergent-babel: two bots invent a language</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <h1>Two bots invent a language</h1>
+    <p>One bot sees an object and sends two letters. The other sees only the letters and guesses the object. Both are paid when the guess is right. The letters start with no meaning at all. Everything here replays recorded runs, and nothing is trained in your browser.</p>
+  </header>
+
+  <section aria-labelledby="h-dict">
+    <h2 id="h-dict">Watch the dictionary fill in</h2>
+    <div class="controls">
+      <button id="play" class="primary">Play</button>
+      <input id="time" type="range" min="0" value="0" aria-label="Rounds played">
+      <output id="clock"></output>
+      <label>Pair <select id="pair"></select></label>
+    </div>
+    <div class="split">
+      <div id="dict" class="grid3" aria-label="Dictionary"></div>
+      <figure><div id="learn" class="chart"></div>
+        <figcaption>Exact accuracy of this pair. Dotted line: guessing (11%).</figcaption></figure>
+    </div>
+    <p class="note">Each card shows the sender's favourite word for that object. A faded word is still shared with another object, so the receiver cannot tell the two apart.</p>
+  </section>
+
+  <section aria-labelledby="h-mix">
+    <h2 id="h-mix">Mix the dialects</h2>
+    <p>Six pairs learned separately, with the same rules and the same rewards. Swap in a stranger as the listener.</p>
+    <div class="controls">
+      <button id="swap" class="primary">Swap in a stranger</button>
+      <label>Sender from pair <select id="from"></select></label>
+      <label>Receiver from pair <select id="to"></select></label>
+    </div>
+    <p class="big"><strong id="mixacc"></strong> <span id="mixnote"></span></p>
+    <div id="mix" class="scroll"></div>
+  </section>
+
+  <section aria-labelledby="h-var">
+    <h2 id="h-var">Break the rules</h2>
+    <div id="tabs" role="tablist" aria-label="Variants"></div>
+    <div id="panel" role="tabpanel" tabindex="0">
+      <p id="story"></p>
+      <figure><div id="final" class="chart"></div><figcaption id="finalcap"></figcaption></figure>
+      <div class="controls"><label>Show one setting over time <select id="setting"></select></label></div>
+      <figure><div id="curve" class="chart"></div><figcaption>Average of 100 seeds.</figcaption></figure>
+      <details><summary>Numbers as a table</summary><div id="table" class="scroll"></div></details>
+    </div>
+  </section>
+
+  <footer>These are very small learners in a world of nine objects. They are not language models, and nothing here says anything about ChatGPT-style systems.</footer>
+</main>
+<div id="tip" hidden></div>
+<script src="data.js"></script>
+<script src="stories.js"></script>
+<script src="app.js"></script>
+</html>
